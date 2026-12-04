@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ShopScale" },
       { name: "description", content: "ShopScale online shopping and AWS server monitor." },
-      { name: "author", content: "ShopScale PDC Project" },
+      { name: "author", content: "ShopScale" },
       { property: "og:title", content: "ShopScale" },
       { property: "og:description", content: "ShopScale online shopping and AWS server monitor." },
       { property: "og:type", content: "website" },
