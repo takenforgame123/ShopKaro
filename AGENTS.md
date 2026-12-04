@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store architecture
+- Keep the TanStack Start route tree and use TanStack hash history in the browser; the template router is fixed and hash URLs preserve Apache navigation.
+- Keep shopping logic frontend-only with a local typed product catalog and shared cart/wishlist context; persistence is explicitly browser storage for this demo.
+- Poll only relative server-info and API URLs with no-store and timestamp queries; preview-only mock responses must remain distinguishable from live data.
+- Render the shopping shell behind ClientOnly because URL fragments are invisible to SSR; this prevents hash deep-link hydration mismatches.

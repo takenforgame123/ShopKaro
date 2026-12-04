@@ -1,23 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ChevronLeft, ChevronRight, Truck, Zap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import hero from '@/assets/shopscale-studio.png.asset.json';
+import { Button } from '@/components/ui/button';
+import { ProductCard } from '@/components/store/product-card';
+import { categories, featuredProducts, products } from '@/lib/products';
+export const Route = createFileRoute('/')({ head:()=>({meta:[{title:'ShopScale — Online Shopping in Pakistan'},{name:'description',content:'Shop electronics, fashion, home, beauty, sports and groceries with daily deals.'},{property:'og:title',content:'ShopScale — Online Shopping in Pakistan'},{property:'og:description',content:'Daily deals across six categories.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}), component:Home });
+const slides=[{eyebrow:'12.12 MEGA SALE',title:'ShopScale Mega Sale',text:'Big brands. Smaller prices. Deals across every category.'},{eyebrow:'NEW THIS WEEK',title:'Your daily essentials, sorted.',text:'Groceries, home picks and more—delivered fast.'},{eyebrow:'CASH ON DELIVERY',title:'Shop now. Pay at your door.',text:'Easy checkout with secure doorstep payment.'}];
+function Home(){ const [slide,setSlide]=useState(0); const [left,setLeft]=useState(0); const current=slides[slide]??{eyebrow:'SHOP SCALE',title:'ShopScale Mega Sale',text:'Discover your next favourite.'};
+ useEffect(()=>{const s=window.setInterval(()=>setSlide(v=>(v+1)%slides.length),5000);const end=new Date();end.setHours(23,59,59,999);const t=()=>setLeft(Math.max(0,end.getTime()-Date.now()));t();const c=window.setInterval(t,1000);return()=>{clearInterval(s);clearInterval(c);}},[]);
+ const h=String(Math.floor(left/3600000)).padStart(2,'0'),m=String(Math.floor(left/60000)%60).padStart(2,'0'),sec=String(Math.floor(left/1000)%60).padStart(2,'0');
+ return <><section className="container pt-5"><div className="hero" style={{backgroundImage:`url(${hero.url})`}}><div className="hero-copy"><span>{current.eyebrow}</span><h1>{current.title}</h1><p>{current.text}</p><Button asChild size="lg"><Link to="/shop" search={{q:undefined,category:undefined}}>Shop deals <ArrowRight/></Link></Button></div><div className="hero-controls"><Button variant="ghost" aria-label="Previous slide" onClick={()=>setSlide((slide+2)%3)}><ChevronLeft/></Button>{slides.map((_,i)=><i key={i} className={i===slide?'active':''}/>)}<Button variant="ghost" aria-label="Next slide" onClick={()=>setSlide((slide+1)%3)}><ChevronRight/></Button></div></div></section>
+ <section className="container section"><div className="section-panel"><div className="section-head flash"><div><Zap fill="currentColor"/><h2>Flash Sale</h2><span>Ending in</span><div className="countdown"><b>{h}</b>:<b>{m}</b>:<b>{sec}</b></div></div><Link to="/shop" search={{q:undefined,category:undefined}}>Shop all</Link></div><div className="product-grid six">{featuredProducts.map(p=><ProductCard key={p.id} product={p}/>)}</div></div></section>
+ <section className="container section"><div className="section-panel"><div className="section-head"><h2>Categories</h2></div><div className="category-grid">{categories.map(c=>{const p=products.find(x=>x.category===c);return <Link className="category-tile" key={c} to="/shop" search={{category:c,q:undefined}}><img src={p?.image} alt=""/><span>{c}</span></Link>})}</div></div></section>
+ <section className="container section"><div className="delivery-note"><Truck/> Fast nationwide delivery with Cash on Delivery</div><div className="section-head plain"><h2>Just For You</h2></div><div className="product-grid">{products.slice(0,24).map(p=><ProductCard key={p.id} product={p}/>)}</div></section></>;
 }
