@@ -320,3 +320,82 @@ h1,h2,h3,.logo{font-family:var(--font-display);letter-spacing:-0.01em;}
 .monitor-title>div>span{color:var(--primary);}
 @media(max-width:1000px){.hero2{grid-template-columns:1fr;padding:32px;height:auto;}.hero2-collage{display:none;}.hero2-controls{left:32px;}.hero2-copy{padding-bottom:30px;}.trust-row{grid-template-columns:1fr 1fr;}.category-grid2{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:640px){.trust-row{grid-template-columns:1fr 1fr!important;gap:10px;}.trust-row>div{padding:12px;gap:10px;}.trust-row svg{width:34px;height:34px;padding:7px;}.trust-row b{font-size:12px;}.trust-row span{font-size:10px;}.hero2{padding:26px 22px;border-radius:16px;}.hero2-copy h1{font-size:28px;}.hero2-copy p{font-size:13px;}.hero2-controls{left:22px;bottom:12px;}.flash2{padding:14px;border-radius:16px;}.flash2-row{grid-auto-columns:165px;}.highlights,.delivery-box{grid-template-columns:1fr;}.desc-panel{padding:20px;}}
+
+/* ===== Motion layer: makes the store feel alive ===== */
+/* page transition */
+.page-enter{animation:pageIn .45s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* scroll reveal with stagger */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s;transition-delay:calc(var(--i,0) * 70ms);}
+.rv.in{opacity:1;transform:none;}
+.product-card.rv.in:hover{transform:translateY(-6px);transition-delay:0s;}
+.category-card.rv.in:hover{transform:translateY(-5px);transition-delay:0s;}
+/* moving announcement strip */
+.top-strip{overflow:hidden;white-space:nowrap;padding:9px 0;}
+.marquee{display:inline-flex;animation:marquee 32s linear infinite;}
+.marquee span{display:inline-flex;}
+.marquee em{font-style:normal;padding:0 28px;position:relative;}
+.marquee em::after{content:"✦";position:absolute;right:-6px;color:var(--amber);font-size:9px;top:2px;}
+.top-strip:hover .marquee{animation-play-state:paused;}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* hero: animated gradient, floating products, staggered text */
+.hero2{background-size:22px 22px,220% 220%;animation:gradientShift 14s ease-in-out infinite;}
+@keyframes gradientShift{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
+.hero2-item{animation:floaty 5s ease-in-out infinite;}
+.hero2-item.i1{animation-delay:-1.6s;} .hero2-item.i2{animation-delay:-3.2s;}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.hero2-collage{animation:none;}
+.hero2-item{opacity:0;animation:popIn .7s cubic-bezier(.2,.9,.3,1.3) forwards, floaty 5s ease-in-out .7s infinite;}
+.hero2-item.i0{animation-delay:.15s,.85s;} .hero2-item.i1{animation-delay:.3s,1s;} .hero2-item.i2{animation-delay:.45s,1.15s;}
+@keyframes popIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.hero2-copy{animation:none;}
+.hero2-copy>*{animation:heroIn .6s cubic-bezier(.2,.7,.2,1) both;}
+.hero2-copy>*:nth-child(2){animation-delay:.08s}.hero2-copy>*:nth-child(3){animation-delay:.16s}.hero2-copy>*:nth-child(4){animation-delay:.24s}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--navy);margin-right:7px;vertical-align:1px;animation:pulseDot 1.4s ease-in-out infinite;}
+@keyframes pulseDot{0%,100%{opacity:1;scale:1}50%{opacity:.35;scale:.7}}
+.hero2-actions a svg{transition:transform .25s;} .hero2-actions a:hover svg{transform:translateX(4px);}
+/* flash sale */
+.flash2-head>div>svg{animation:zap 1.8s ease-in-out infinite;}
+@keyframes zap{0%,100%{transform:scale(1) rotate(0)}10%{transform:scale(1.25) rotate(-12deg)}20%{transform:scale(1) rotate(0)}}
+.countdown2 b{animation:flip .45s ease both;display:inline-block;}
+@keyframes flip{from{transform:rotateX(90deg);opacity:.3}to{transform:none;opacity:1}}
+/* product cards */
+.product-image{overflow:hidden;}
+.product-image::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,oklch(1 0 0 / .7) 50%,transparent 70%) -150% 0/200% 100% no-repeat;animation:shimmer 1.3s infinite;pointer-events:none;}
+.product-image:has(img.loaded)::before{display:none;}
+@keyframes shimmer{to{background-position:250% 0}}
+.product-image img{opacity:0;transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);}
+.product-image img.loaded{opacity:1;}
+.product-card:hover .product-image img{transform:scale(1.08);}
+.quick-add{transition:transform .2s, background .2s;} .quick-add:hover{transform:rotate(90deg) scale(1.08);} .quick-add:active{transform:scale(.9);}
+.wish-button.pop svg{animation:heartPop .45s ease;}
+@keyframes heartPop{30%{transform:scale(1.5)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.discount-tag{transition:transform .25s;} .product-card:hover .discount-tag{transform:scale(1.1) rotate(-4deg);}
+/* categories */
+.category-card img{transition:transform .35s cubic-bezier(.2,.9,.3,1.4);} .category-card:hover img{transform:scale(1.15) rotate(-6deg);}
+/* trust row icons */
+.trust-row>div svg{transition:transform .3s, background .3s, color .3s;} .trust-row>div:hover svg{transform:translateY(-3px) rotate(-8deg);background:var(--primary);color:#fff;}
+/* cart badge + counters */
+.bump{animation:bump .5s cubic-bezier(.2,.9,.3,1.6);}
+@keyframes bump{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* product detail */
+.detail-image img.swap{animation:fadeZoom .4s ease both;}
+@keyframes fadeZoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.thumbs button{transition:border-color .2s, transform .2s;} .thumbs button:hover{transform:translateY(-3px);}
+.buy-row button{transition:transform .15s, background .2s, box-shadow .2s;} .buy-row button:active{transform:scale(.96);}
+.buy-row button:hover{box-shadow:0 8px 20px oklch(0.511 0.086 186.4 / .25);}
+/* server monitor */
+.monitor-title>div>span svg{animation:pulseDot 1.4s ease-in-out infinite;}
+.served-badge svg{animation:pulseDot 2s ease-in-out infinite;}
+/* live purchase popup */
+.live-toast{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 34px 10px 10px;box-shadow:0 16px 40px oklch(0.226 0.035 230 / .18);max-width:340px;transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2), opacity .4s;}
+.live-toast.show{transform:none;opacity:1;}
+.live-toast img{width:52px;height:52px;object-fit:contain;background:var(--secondary);border-radius:12px;padding:4px;mix-blend-mode:multiply;}
+.live-toast span{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--primary);font-weight:600;}
+.live-toast b{display:block;font-size:12px;font-weight:600;line-height:1.35;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.live-toast small{font-size:10px;color:var(--muted-foreground);}
+.live-toast button{position:absolute;top:8px;right:8px;color:var(--muted-foreground);}
+@media(max-width:640px){.live-toast{left:8px;right:8px;bottom:58px;max-width:none;}}
+/* confirmation */
+.confirmation>svg{animation:popIn .6s cubic-bezier(.2,.9,.3,1.5) both;}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.product-image img{opacity:1}.hero2-item{opacity:1}}

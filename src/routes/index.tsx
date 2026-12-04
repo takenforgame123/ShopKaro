@@ -29,7 +29,7 @@ function Home(){
   <section className="container pt-6">
    <div className="hero2">
     <div className="hero2-copy" key={`c${slide}`}>
-     <span className="hero2-badge">{current.badge}</span>
+     <span className="hero2-badge"><i className="live-dot"/>{current.badge}</span>
      <h1>{current.title}</h1>
      <p>{current.text}</p>
      <div className="hero2-actions">
@@ -55,7 +55,7 @@ function Home(){
   <section className="container section">
    <div className="flash2">
     <div className="flash2-head">
-     <div><Zap fill="currentColor"/><h2>Flash Sale</h2><span>Ends in</span><div className="countdown2"><b>{h}</b>:<b>{m}</b>:<b>{sec}</b></div></div>
+     <div><Zap fill="currentColor"/><h2>Flash Sale</h2><span>Ends in</span><div className="countdown2"><b key={`h${h}`}>{h}</b>:<b key={`m${m}`}>{m}</b>:<b key={`s${sec}`}>{sec}</b></div></div>
      <Link to="/shop" search={{q:undefined,category:undefined}}>Shop all <ArrowRight size={14}/></Link>
     </div>
     <div className="flash2-row">{featuredProducts.map(p=><ProductCard key={p.id} product={p}/>)}</div>
