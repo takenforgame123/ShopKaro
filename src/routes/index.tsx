@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, ChevronLeft, ChevronRight, Truck, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import hero from '@/assets/shopscale-studio.png.asset.json';
+const hero = { url: 'https://picsum.photos/seed/shopscale-hero/2135/736' };
 import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/store/product-card';
 import { categories, featuredProducts, products } from '@/lib/products';
