@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/store/product-card';
 import { categories, categoryImage, featuredProducts, money, products, type Category, type Product } from '@/lib/products';
 
-export const Route = createFileRoute('/')({ head:()=>({meta:[{title:'ShopScale — Online Shopping in Pakistan'},{name:'description',content:'Shop mobiles, laptops, fashion, beauty, home, sports and groceries with daily deals and Cash on Delivery.'},{property:'og:title',content:'ShopScale — Online Shopping in Pakistan'},{property:'og:description',content:'Genuine products, daily deals and nationwide delivery.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}), component:Home });
+export const Route = createFileRoute('/')({ head:()=>({meta:[{title:'ShopKaro — Online Shopping in Pakistan'},{name:'description',content:'Shop mobiles, laptops, fashion, beauty, home, sports and groceries with daily deals and Cash on Delivery.'},{property:'og:title',content:'ShopKaro — Online Shopping in Pakistan'},{property:'og:description',content:'Genuine products, daily deals and nationwide delivery.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}), component:Home });
 
 const pick = (cats: Category[], n: number): Product[] => cats.flatMap(c => products.filter(p => p.category === c).slice(0, 2)).slice(0, n);
 const slides = [
@@ -38,7 +38,7 @@ function Home(){
      </div>
     </div>
     <div className="hero2-collage" key={`i${slide}`}>
-     {current.items.map((p,i)=><Link key={p.id} to="/product/$id" params={{id:String(p.id)}} className={`hero2-item i${i}`}><img src={p.image} alt={p.name}/><span>{money(p.price)}</span></Link>)}
+     {current.items.map((p,i)=><Link key={p.id} to="/product/$id" params={{id:String(p.id)}} className={`hero2-item i${i}`}><img src={p.image} alt={p.name} className={p.fit==='cover'?'cover':undefined}/><span>{money(p.price)}</span></Link>)}
     </div>
     <div className="hero2-controls">
      <button aria-label="Previous slide" onClick={()=>setSlide((slide+slides.length-1)%slides.length)}><ChevronLeft/></button>
@@ -64,7 +64,7 @@ function Home(){
 
   <section className="container section">
    <div className="section-head plain"><h2>Shop by Category</h2></div>
-   <div className="category-grid2">{categories.map(c=><Link className="category-card" key={c} to="/shop" search={{category:c,q:undefined}}><div><img src={categoryImage(c)} alt=""/></div><span>{c}</span><small className="count-pill">{products.filter(p=>p.category===c).length} products</small></Link>)}</div>
+   <div className="category-grid2">{categories.map(c=><Link className="category-card" key={c} to="/shop" search={{category:c,q:undefined}}><div>{(()=>{const cp=products.find(p=>p.category===c);return <img src={categoryImage(c)} alt="" className={cp?.fit==='cover'?'cover':undefined}/>;})()}</div><span>{c}</span><small className="count-pill">{products.filter(p=>p.category===c).length} products</small></Link>)}</div>
   </section>
 
   <section className="container section">

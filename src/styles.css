@@ -503,3 +503,13 @@ h1,h2,h3,.logo{font-family:var(--font-display);letter-spacing:-0.01em;}
 .category-card small.count-pill{margin-top:auto;background:#E3F1EA;color:#00543C;font-weight:500;padding:3px 10px;border-radius:999px;font-size:11px;}
 .category-card:hover small.count-pill{background:var(--primary);color:#fff;}
 @media(max-width:640px){.category-nav.pills{gap:6px;}.category-nav.pills a.cat-pill{padding:6px 12px;font-size:12px;}}
+
+/* ===== Photos (Pakistani products) fill their frame instead of floating ===== */
+.product-image img[data-fit="cover"]{object-fit:cover;padding:0;mix-blend-mode:normal;}
+.detail-image img.cover{object-fit:cover;mix-blend-mode:normal;width:100%;height:100%;}
+.thumbs img.cover{object-fit:cover;mix-blend-mode:normal;border-radius:8px;}
+.cart-row img.cover,.live-toast img.cover{object-fit:cover;padding:0;mix-blend-mode:normal;}
+.category-card img.cover{width:76px;height:76px;object-fit:cover;border-radius:50%;}
+.hero2-item img.cover{object-fit:cover;border-radius:10px;}
+.photo-credit{font-size:11px;color:var(--muted-foreground);margin-top:4px;}
+.photo-credit a{color:var(--primary);text-decoration:underline;}

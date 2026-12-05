@@ -21,7 +21,7 @@ export function LiveToast() {
   }, [closed]);
   if (!sale || closed) return null;
   return <div className={show ? 'live-toast show' : 'live-toast'} role="status">
-    <Link to="/product/$id" params={{ id: String(sale.product.id) }}><img src={sale.product.image} alt="" /></Link>
+    <Link to="/product/$id" params={{ id: String(sale.product.id) }}><img src={sale.product.image} alt="" className={sale.product.fit==='cover'?'cover':undefined} /></Link>
     <div><span><ShoppingBag size={11} /> {sale.name} from {sale.city}</span><b>just bought {sale.product.name}</b><small>{sale.mins} min ago · verified purchase</small></div>
     <button aria-label="Close" onClick={() => setClosed(true)}><X size={13} /></button>
   </div>;

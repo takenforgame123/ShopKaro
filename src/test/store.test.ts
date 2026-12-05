@@ -2,10 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { categories, products } from '@/lib/products';
 import { cartTotals, updateCart } from '@/lib/cart';
 import { appendSample, fetchServer, INFO_INTERVAL, isInfo, mockServer, MONITOR_INTERVAL } from '@/lib/server-monitor';
-describe('ShopScale requirements',()=>{
+describe('ShopKaro requirements',()=>{
  it('has 60+ products across all categories',()=>{expect(products.length).toBeGreaterThanOrEqual(60);expect(categories.length).toBe(9);for(const c of categories)expect(products.filter(p=>p.category===c).length).toBeGreaterThan(0);});
- it('cart quantity updates use product stock and remove zero quantities',()=>{expect(updateCart([],16,99)).toEqual([{id:16,quantity:8}]);expect(updateCart([{id:16,quantity:2}],16,0)).toEqual([]);});
- it('totals include subtotal and delivery only for nonempty carts',()=>{expect(cartTotals([{id:16,quantity:2}])).toEqual({subtotal:898,delivery:199,total:1097});expect(cartTotals([]).total).toBe(0);});
+ it('cart quantity updates use product stock and remove zero quantities',()=>{expect(updateCart([],23,99)).toEqual([{id:23,quantity:9}]);expect(updateCart([{id:23,quantity:2}],23,0)).toEqual([]);});
+ it('totals include subtotal and delivery only for nonempty carts',()=>{expect(cartTotals([{id:23,quantity:2}])).toEqual({subtotal:798,delivery:199,total:997});expect(cartTotals([]).total).toBe(0);});
  it('retains only the last 30 monitor requests',()=>{let samples:Parameters<typeof appendSample>[0]=[];for(let n=0;n<35;n++)samples=appendSample(samples,{instanceId:`i-${n}`,az:'a',time:String(n),mock:false});expect(samples.length).toBe(30);expect(samples[0]?.instanceId).toBe('i-5');});
  it('rotates between exactly three mock instances',()=>{expect(new Set([0,1,2,3,4,5].map(n=>mockServer(n).instanceId)).size).toBe(3);expect(mockServer(3).instanceId).toBe(mockServer(0).instanceId);});
  it('uses requested polling intervals',()=>{expect(INFO_INTERVAL).toBe(5000);expect(MONITOR_INTERVAL).toBe(3000);});
