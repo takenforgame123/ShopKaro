@@ -472,3 +472,21 @@ h1,h2,h3,.logo{font-family:var(--font-display);letter-spacing:-0.01em;}
 .thumbs button{border-color:#CFE3D8;}
 .cart-row img,.live-toast img{background:#E3F1EA;}
 .category-card{border-color:#CFE3D8;} .category-card>div{background:#E3F1EA;}
+
+/* ===== Readability + lighter Flash Sale ===== */
+.product-brand{font-size:11px;}
+.product-name{font-size:14px;line-height:1.5;height:42px;}
+.rating{font-size:12px;} .rating svg{width:13px;height:13px;}
+.product-bottom strong{font-size:16px;} .product-bottom del{font-size:11px;}
+.discount-tag{font-size:11px;}
+.category-card span{font-size:13px;} .category-card small{font-size:11px;}
+.trust-row span{font-size:13px;}
+.breadcrumbs{font-size:12px;}
+.flash2{background:#fff;border:1px solid #CFE3D8;}
+.flash2-head{color:var(--foreground);}
+.flash2-head h2{color:var(--primary);}
+.flash2-head span{color:var(--muted-foreground);}
+.flash2-head>a{background:var(--primary);color:#fff;}
+.flash2-head>a:hover{background:var(--primary-hover);}
+.flash2-row .product-card{border:1px solid #CFE3D8;}
+@media(max-width:640px){.product-name{font-size:13px;height:39px;}.product-bottom strong{font-size:14px;}}
