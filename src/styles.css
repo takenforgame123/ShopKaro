@@ -456,3 +456,19 @@ h1,h2,h3,.logo{font-family:var(--font-display);letter-spacing:-0.01em;}
 .see-all,.big-brand,.filter-pill.active,.filter-pill:hover,.product-name:hover{color:var(--primary);}
 .category-nav a:hover{color:var(--primary);border-color:var(--amber);}
 .site-footer{background:var(--navy);}
+
+/* ===== Option A: green trust cards + mint product cards ===== */
+.trust-row>div{background:var(--primary);border-color:var(--primary);}
+.trust-row svg{background:var(--amber);color:var(--navy);}
+.trust-row b{color:#fff;} .trust-row span{color:#CFE8DC;}
+.trust-row>div:hover svg{background:#fff;color:var(--primary);}
+.product-card{border-color:#CFE3D8;}
+.product-card:hover{border-color:var(--primary);}
+.product-image{background:#E3F1EA;}
+.product-image::before{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%) -150% 0/200% 100% no-repeat;}
+.product-brand{color:var(--primary);}
+.product-name{color:#12261D;}
+.detail-image,.thumbs button{background:#E3F1EA;}
+.thumbs button{border-color:#CFE3D8;}
+.cart-row img,.live-toast img{background:#E3F1EA;}
+.category-card{border-color:#CFE3D8;} .category-card>div{background:#E3F1EA;}
