@@ -490,3 +490,16 @@ h1,h2,h3,.logo{font-family:var(--font-display);letter-spacing:-0.01em;}
 .flash2-head>a:hover{background:var(--primary-hover);}
 .flash2-row .product-card{border:1px solid #CFE3D8;}
 @media(max-width:640px){.product-name{font-size:13px;height:39px;}.product-bottom strong{font-size:14px;}}
+
+/* ===== Category bar as pills (option B) ===== */
+.category-nav.pills{height:auto;gap:8px;padding-top:10px;padding-bottom:10px;}
+.category-nav.pills a.cat-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:#E3F1EA;color:#00543C;font-size:13px;font-weight:500;border:0;transition:background .2s,color .2s,transform .2s;flex-shrink:0;}
+.category-nav.pills a.cat-pill svg{width:15px;height:15px;}
+.category-nav.pills a.cat-pill:hover{background:#CFE8DC;color:#00543C;transform:translateY(-1px);border:0;}
+.category-nav.pills a.cat-pill.on{background:var(--primary);color:#fff;}
+/* category cards: names take 2 lines, count pill always on the same line */
+.category-card{justify-content:flex-start;}
+.category-card span{min-height:2.6em;display:flex;align-items:center;justify-content:center;}
+.category-card small.count-pill{margin-top:auto;background:#E3F1EA;color:#00543C;font-weight:500;padding:3px 10px;border-radius:999px;font-size:11px;}
+.category-card:hover small.count-pill{background:var(--primary);color:#fff;}
+@media(max-width:640px){.category-nav.pills{gap:6px;}.category-nav.pills a.cat-pill{padding:6px 12px;font-size:12px;}}

@@ -64,7 +64,7 @@ function Home(){
 
   <section className="container section">
    <div className="section-head plain"><h2>Shop by Category</h2></div>
-   <div className="category-grid2">{categories.map(c=><Link className="category-card" key={c} to="/shop" search={{category:c,q:undefined}}><div><img src={categoryImage(c)} alt=""/></div><span>{c}</span><small>{products.filter(p=>p.category===c).length} products</small></Link>)}</div>
+   <div className="category-grid2">{categories.map(c=><Link className="category-card" key={c} to="/shop" search={{category:c,q:undefined}}><div><img src={categoryImage(c)} alt=""/></div><span>{c}</span><small className="count-pill">{products.filter(p=>p.category===c).length} products</small></Link>)}</div>
   </section>
 
   <section className="container section">
