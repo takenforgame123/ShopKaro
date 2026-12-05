@@ -1,4 +1,4 @@
-# Pixel-Perfect Screenshot
+# shopscale
 
 Implement exactly the screenshot and nothing else
 
