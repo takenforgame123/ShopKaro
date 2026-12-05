@@ -400,4 +400,21 @@ h1,h2,h3,.logo{font-family:var(--font-display);letter-spacing:-0.01em;}
 .confirmation>svg{animation:popIn .6s cubic-bezier(.2,.9,.3,1.5) both;}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.product-image img{opacity:1}.hero2-item{opacity:1}}
 
-notepad src\styles.css
+/* ===== Mobile & tablet: keep the floating product collage in the banner ===== */
+@media(max-width:1000px){
+ .hero2{padding:32px 32px 64px;}
+ .hero2-collage{display:block!important;height:240px;margin-top:22px;width:100%;max-width:520px;margin-left:auto;margin-right:auto;}
+ .hero2-item.i0{width:170px;height:170px;left:50%;top:50%;margin-left:-85px;margin-top:-85px;transform:rotate(-4deg);}
+ .hero2-item.i1{width:120px;height:120px;left:4%;top:6%;}
+ .hero2-item.i2{width:125px;height:125px;right:4%;bottom:4%;}
+}
+@media(max-width:640px){
+ .hero2{padding:24px 20px 58px;}
+ .hero2-collage{height:200px;margin-top:18px;}
+ .hero2-item{padding:9px;border-radius:14px;}
+ .hero2-item.i0{width:136px;height:136px;margin-left:-68px;margin-top:-68px;}
+ .hero2-item.i1{width:96px;height:96px;left:0;top:4%;}
+ .hero2-item.i2{width:100px;height:100px;right:0;bottom:2%;}
+ .hero2-item span{font-size:10px;padding:4px 9px;bottom:-10px;}
+ .hero2-actions a{height:42px;padding:0 18px;font-size:14px;}
+}
