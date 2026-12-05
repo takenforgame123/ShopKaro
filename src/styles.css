@@ -418,3 +418,41 @@ h1,h2,h3,.logo{font-family:var(--font-display);letter-spacing:-0.01em;}
  .hero2-item span{font-size:10px;padding:4px 9px;bottom:-10px;}
  .hero2-actions a{height:42px;padding:0 18px;font-size:14px;}
 }
+
+/* ===== Colour theme: ShopKaro green + mustard yellow (layout unchanged) ===== */
+:root {
+ --primary:#00694B; --primary-hover:#00543C; --primary-foreground:#fff;
+ --navy:#003D2B; --navy-2:#005A40;
+ --amber:#F4BE3C; --sale:#9A6B00;
+ --background:#F3F7F5; --secondary:#EEF4F1; --muted:#EEF4F1;
+ --accent:#E3F1EA; --accent-foreground:#00694B;
+ --border:#DCE7E1; --input:#DCE7E1; --ring:#00694B;
+ --success:#00804F; --chart-1:#00694B;
+ --soft-shadow:0 10px 30px rgba(0,61,43,.10);
+}
+/* green header bar (top row only), white category bar below */
+.site-header{position:relative;z-index:0;overflow:hidden;border-bottom:1px solid var(--border);}
+.header-row{position:relative;}
+.header-row::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;background:var(--primary);z-index:-1;}
+.header-row .logo{color:#fff;} .logo span{color:var(--amber);}
+.header-row .search-box{background:#fff;border-color:transparent;}
+.header-row .search-box:focus-within{box-shadow:0 0 0 3px rgba(244,190,60,.45);border-color:transparent;}
+.header-row .search-box button{background:var(--amber);color:var(--navy);}
+.header-row .search-box button:hover{background:#E5AC22;}
+.header-actions a,.header-actions .monitor-link{color:#fff;}
+.top-strip{background:var(--navy);color:#E3F1EA;}
+/* banner: green gradient like the old design */
+.hero2{background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1px, transparent 0) 0 0/22px 22px, linear-gradient(120deg, #00694B 0%, #004E37 55%, #00301F 100%);background-size:22px 22px,220% 220%;}
+.hero2::after{background:radial-gradient(circle, rgba(244,190,60,.22), transparent 65%);}
+.hero2-copy p{color:#DDEFE6;}
+.hero2-actions a:not(.hero2-outline){background:var(--amber);color:var(--navy);}
+.hero2-actions a:not(.hero2-outline):hover{background:#E5AC22;}
+.hero2-item span{background:var(--primary);}
+/* prices green everywhere */
+.product-bottom strong,.price-box>strong,.cart-row p,.summary .total b,.confirmation strong{color:var(--primary);}
+.price-box{background:var(--accent);}
+.rating svg{color:var(--primary);}
+.discount-tag{background:var(--amber);color:var(--navy);}
+.see-all,.big-brand,.filter-pill.active,.filter-pill:hover,.product-name:hover{color:var(--primary);}
+.category-nav a:hover{color:var(--primary);border-color:var(--amber);}
+.site-footer{background:var(--navy);}
