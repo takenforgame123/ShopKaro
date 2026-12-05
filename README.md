@@ -1,4 +1,4 @@
-# shopscale
+# ShopKaro
 
 Implement exactly the screenshot and nothing else
 
